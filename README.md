@@ -1,7 +1,7 @@
 # All Resources Saver (Enhanced Edition)
 
-**Version:** 2.0.4
-**Author:** up209d (Enhanced by Antigravity)
+**Version:** 2.0.5
+**Author:** Saksham Wadhankar
 
 A powerful Chrome/Brave extension to download **all** resources from a website (including 3D assets, fonts, and scripts) with a single click, maintaining the original folder structure. Optimized for creating perfect local clones for development.
 
