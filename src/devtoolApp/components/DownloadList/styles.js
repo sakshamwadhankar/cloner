@@ -3,60 +3,99 @@ import { rgba } from 'polished';
 import { ButtonWrapper } from '../Button/styles';
 import { ImSpinner10 } from 'react-icons/im';
 import React from 'react';
+import { glassEffect } from '../../themes';
 
-export const DownloadListWrapper = styled.div``;
+export const DownloadListWrapper = styled.div`
+  padding-bottom: 80px;
+`;
 
 export const DownloadListHeader = styled.h2`
-  font-size: 20px;
-  padding: 0 20px;
+  font-size: 14px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: ${(props) => props.theme.textSecondary};
+  padding: 10px 20px;
+  margin-top: 20px;
+  font-weight: 600;
   display: flex;
-  flex-flow: row nowrap;
   justify-content: space-between;
   align-items: center;
-  color: ${(props) => props.theme.text};
 `;
 
 export const DownloadListContainer = styled.div`
-  color: ${(props) => props.theme.text};
-  margin: 0 20px;
-  padding: 10px 0;
+  padding: 0 15px;
 `;
 
 export const DownloadListItemWrapper = styled.div`
+  ${glassEffect}
   display: flex;
   flex-flow: row nowrap;
   justify-content: space-between;
   align-items: center;
-  margin-bottom: 5px;
-  padding: 10px 20px;
-  border-radius: ${(props) => props.theme.borderRadius}px;
-  background-color: ${(props) => props.theme.grayScale.gray1};
-  &:not(:last-child) {
-    border-bottom: 1px dotted ${(props) => (props.logExpanded ? `transparent` : props.theme.grayScale.gray5)};
+  margin-bottom: 12px;
+  padding: 12px 16px;
+  border-radius: 12px;
+  transition: all 0.3s ${(props) => props.theme.smoothBezier};
+  position: relative;
+  overflow: hidden;
+
+  /* Hover Lift */
+  &:hover {
+    transform: translateY(-2px) scale(1.01);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+    border-color: ${(props) => rgba(props.theme.primary, 0.4)};
   }
 
+  /* Active/Highlight State (Downloading) */
   ${(props) =>
     props.highlighted
       ? css`
-          background-color: ${rgba(props.theme.primary, 0.2)};
-          font-weight: 800;
-          position: relative;
+          border-color: ${(props) => props.theme.primary};
+          box-shadow: 0 0 15px ${(props) => rgba(props.theme.primary, 0.2)};
+          &::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 4px;
+            background: ${(props) => props.theme.primary};
+            box-shadow: 0 0 10px ${(props) => props.theme.primary};
+          }
         `
       : ``};
 
+  /* Done State */
   ${(props) =>
     props.done
       ? css`
-          background-color: ${rgba(props.theme.secondary, 0.2)};
-          font-weight: 800;
-          position: relative;
+          border-color: ${(props) => props.theme.success};
+          &::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 4px;
+            background: ${(props) => props.theme.success};
+            box-shadow: 0 0 10px ${(props) => props.theme.success};
+          }
         `
       : ``};
 
   ${ButtonWrapper} {
-    padding: 10px 20px;
-    font-size: 12px;
-    margin-left: 5px;
+    padding: 6px 12px;
+    font-size: 11px;
+    margin-left: 8px;
+    background: transparent;
+    border: 1px solid ${(props) => rgba(props.theme.text, 0.2)};
+    box-shadow: none;
+    
+    &:hover {
+      background: ${(props) => rgba(props.theme.text, 0.1)};
+      border-color: ${(props) => props.theme.text};
+      transform: translateY(-1px);
+    }
   }
 `;
 
@@ -64,31 +103,26 @@ export const DownloadListButtonGroup = styled.div`
   display: flex;
   flex-flow: row nowrap;
   justify-content: flex-end;
+  align-items: center;
 `;
 
 export const DownloadListItemUrl = styled.div`
-  overflow-wrap: anywhere;
-  padding-right: 20px;
-  line-height: 20px;
-  font-size: 14px;
-  position: relative;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 13px;
+  color: ${(props) => props.theme.text};
+  fex: 1;
+  padding-right: 10px;
+  font-weight: 500;
+  max-width: 60%; 
+  
   ${(props) =>
     props.active
       ? css`
-          padding-left: 10px;
-          &::before {
-            content: '';
-            display: block;
-            position: absolute;
-            color: white;
-            top: 5px;
-            left: 0;
-            width: 0;
-            height: 0;
-            border-top: 5px solid transparent;
-            border-bottom: 5px solid transparent;
-            border-left: 5px solid ${props.theme.white};
-          }
+          color: ${(props) => props.theme.primary};
+          font-weight: 700;
+          text-shadow: 0 0 10px ${(props) => rgba(props.theme.primary, 0.5)};
         `
       : ``};
 `;
@@ -96,12 +130,17 @@ export const DownloadListItemUrl = styled.div`
 export const AddButtonWrapper = styled.div`
   display: flex;
   flex-flow: row nowrap;
-  justify-content: flex-start;
-  margin: 0 20px;
+  justify-content: center; /* Centered buttons */
+  gap: 15px;
+  margin: 30px 20px;
+  
   ${ButtonWrapper} {
-    font-size: 12px;
-    margin-right: 10px;
-    padding: 10px 20px;
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 12px;
+    font-size: 14px;
   }
 `;
 
@@ -113,15 +152,16 @@ const SpinningAnimation = keyframes`
 export const Spinner = styled(({ className }) => {
   return (
     <div className={className}>
-      <ImSpinner10 size={28} />
+      <ImSpinner10 size={20} />
     </div>
   );
 })`
   animation: ${SpinningAnimation};
   animation-iteration-count: infinite;
   animation-timing-function: linear;
-  animation-duration: 3s;
-  padding: 10px;
+  animation-duration: 1s;
+  padding: 5px;
   transform-origin: center center;
-  color: ${(props) => props.theme.grayScale.gray20};
+  color: ${(props) => props.theme.primary};
+  filter: drop-shadow(0 0 5px ${(props) => props.theme.primary});
 `;

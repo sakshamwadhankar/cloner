@@ -76,10 +76,10 @@ export const DownloadList = () => {
       </DownloadListContainer>
       <AddButtonWrapper>
         <Button color={`primary`} onClick={handleOpen} disabled={isSaving}>
-          + Add URLs
+          + Add Resources
         </Button>
         <Button color={`danger`} onClick={handleReset} disabled={isSaving}>
-          Reset
+          Reset List
         </Button>
       </AddButtonWrapper>
       <ParserModal isOpen={isModalOpen} onClose={handleClose} />

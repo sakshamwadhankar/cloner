@@ -1,28 +1,47 @@
-import { setLightness, darken } from 'polished';
+import { setLightness, darken, transparentize, lighten } from 'polished';
 
 export const colors = {
-  blue: `#1283c3`,
-  green: `#008000`,
-  red: `#ac3434`,
-  black: `#000000`,
-  white: `#ffffff`,
+  // Premium Dark Palette
+  deepSpace: '#0a0b1e',       // Main background
+  voidBlack: '#050505',       // Darker background
+  neonPurple: '#bc13fe',      // Primary branding
+  electricBlue: '#4c1bf0',    // Secondary/Action
+  cyberGreen: '#00ff9d',      // Success/Go
+  crimsonRed: '#ff0055',      // Error/Danger
+  starlightWhite: '#ffffff',  // Primary Text
+  nebulaGray: '#a0a0a0',      // Secondary Text
+  glass: 'rgba(255, 255, 255, 0.05)', // Glassmorphism base
+  glassBorder: 'rgba(255, 255, 255, 0.1)',
 };
 
 export const THEME_KEYS = {
-  LIGHT: 'light',
+  LIGHT: 'light', // Keeping light as fallback, but design focuses on Dark
   DARK: 'dark',
 };
 
 export const getShade = (value, baseShade, factor) => darken(factor * value, baseShade);
 
+// Glassmorphism mixin helper
+export const glassEffect = `
+  background: ${colors.glass};
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid ${colors.glassBorder};
+  box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+`;
+
 export const generateThemeConfig = (factor, baseShade) => {
   return {
-    white: colors.white,
-    black: colors.black,
-    elasticBezier: `cubic-bezier(0.1, 0.71, 0.28, 1.14)`,
-    borderRadius: 5,
+    white: colors.starlightWhite,
+    black: colors.voidBlack,
+    elasticBezier: `cubic-bezier(0.175, 0.885, 0.32, 1.275)`, // Bouncier
+    smoothBezier: `cubic-bezier(0.4, 0, 0.2, 1)`,
+    borderRadius: 12, // More rounded modern look
     background: baseShade,
-    text: getShade(0.9, baseShade, factor),
+    text: colors.starlightWhite,
+    textSecondary: colors.nebulaGray,
+    glass: colors.glass,
+    glassBorder: colors.glassBorder,
     getShade: (value) => getShade(value, baseShade, factor),
   };
 };
@@ -46,22 +65,23 @@ export const setGreyscale = (baseShade, factor, stepCount = 30) => {
 };
 
 export const BASE_SHADE = {
-  [THEME_KEYS.LIGHT]: colors.white,
-  [THEME_KEYS.DARK]: setLightness(0.2, colors.black),
+  [THEME_KEYS.LIGHT]: colors.starlightWhite,
+  [THEME_KEYS.DARK]: colors.deepSpace,
 };
 
 export const FACTOR = {
   [THEME_KEYS.LIGHT]: 1,
-  [THEME_KEYS.DARK]: -0.8,
+  [THEME_KEYS.DARK]: -0.5, // Adjusted for better gradients in dark mode
 };
 
 export const THEMES = {
   [THEME_KEYS.LIGHT]: {
     name: THEME_KEYS.LIGHT,
     factor: FACTOR[THEME_KEYS.LIGHT],
-    primary: colors.blue,
-    secondary: colors.green,
-    danger: colors.red,
+    primary: colors.electricBlue,
+    secondary: colors.neonPurple,
+    success: colors.cyberGreen,
+    danger: colors.crimsonRed,
     ...generateThemeConfig(FACTOR[THEME_KEYS.LIGHT], BASE_SHADE[THEME_KEYS.LIGHT]),
     grayScale: setGreyscale(BASE_SHADE[THEME_KEYS.LIGHT], 1),
     base: BASE_SHADE[THEME_KEYS.LIGHT],
@@ -69,15 +89,16 @@ export const THEMES = {
   [THEME_KEYS.DARK]: {
     name: THEME_KEYS.DARK,
     factor: FACTOR[THEME_KEYS.DARK],
-    primary: colors.blue,
-    secondary: colors.green,
-    danger: colors.red,
+    primary: colors.neonPurple,
+    secondary: colors.electricBlue,
+    success: colors.cyberGreen,
+    danger: colors.crimsonRed,
     ...generateThemeConfig(FACTOR[THEME_KEYS.DARK], BASE_SHADE[THEME_KEYS.DARK]),
     grayScale: setGreyscale(BASE_SHADE[THEME_KEYS.DARK], FACTOR[THEME_KEYS.DARK]),
-    base: setLightness(0.2, BASE_SHADE[THEME_KEYS.DARK]),
+    base: BASE_SHADE[THEME_KEYS.DARK],
   },
 };
 
-console.log('[DEVTOOL]', THEMES);
+console.log('[DEVTOOL] Loaded Premium Theme Engine', THEMES);
 
-export const getTheme = (key) => THEMES[key] || THEMES[THEME_KEYS.LIGHT];
+export const getTheme = (key) => THEMES[key] || THEMES[THEME_KEYS.DARK]; // Default to DARK

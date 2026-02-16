@@ -17,21 +17,22 @@ export const Header = (props) => {
 
   const saveText = useMemo(() => {
     if (status !== UI_INITIAL_STATE.status) {
-      return 'Processing resources...';
+      return 'Processing...';
     }
-    return isSaving ? `Saving all resource...` : `Save All Resources`;
+    return isSaving ? `Saving...` : `Save Resources`;
   }, [status, isSaving]);
 
   return (
     <HeaderWrapper>
       <div>
-        <span>Resources Saver</span>
-        <sup>Version: {packageJson?.version || 'LOCAL'}</sup>
-        <ResetButton color={props.theme.white} bgColor={props.theme.danger} />
+        <span>All Resources Saver</span>
+        <sup>v{packageJson?.version || 'DEV'}</sup>
       </div>
-      <Button onClick={handleOnSave} disabled={status !== UI_INITIAL_STATE.status || isSaving}>
-        {saveText}
-      </Button>
+      <div style={{ display: 'flex', gap: '10px' }}>
+        <Button onClick={handleOnSave} disabled={status !== UI_INITIAL_STATE.status || isSaving} color="primary">
+          {saveText}
+        </Button>
+      </div>
     </HeaderWrapper>
   );
 };

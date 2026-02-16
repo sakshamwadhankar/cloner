@@ -1,9 +1,9 @@
 {
   "name": "Save All Resources",
-  "version": "2.0.4",
+  "version": "2.0.5",
   "description": "Save all resources files with retaining folder structure.",
-  "author": "up209d",
-  "homepage_url": "https://github.com/up209d/ResourcesSaverExt",
+  "author": "Saksham Wadhankar",
+  "homepage_url": "https://github.com/sakshamwadhankar/cloner",
   "icons": {
     "128": "icon.gif"
   },
@@ -16,9 +16,18 @@
     "service_worker": "background.js",
     "type": "module"
   },
-  "permissions": ["tabs", "downloads", "downloads.shelf"],
-  "host_permissions": ["http://*/", "https://*/"],
-  "optional_host_permissions": ["*://*/*"],
+  "permissions": [
+    "tabs",
+    "downloads",
+    "downloads.shelf"
+  ],
+  "host_permissions": [
+    "http://*/",
+    "https://*/"
+  ],
+  "optional_host_permissions": [
+    "*://*/*"
+  ],
   "devtools_page": "devtool.html",
   "manifest_version": 3
 }

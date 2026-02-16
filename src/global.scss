@@ -1,10 +1,34 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap');
+
 html,
 body {
-  overflow: initial;
-  font-family: 'Dosis-Book', 'Helvetica Neue', Helvetica, Tahoma, sans-serif;
-  padding-bottom: 100px;
+  overflow-y: auto;
+  overflow-x: hidden;
+  font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  padding-bottom: 20px;
+  background-color: #0a0b1e; /* Deep Space */
+  background-image: 
+    radial-gradient(circle at 15% 50%, rgba(76, 27, 240, 0.08) 0%, transparent 25%),
+    radial-gradient(circle at 85% 30%, rgba(188, 19, 254, 0.08) 0%, transparent 25%);
+  color: #ffffff;
+  min-height: 100vh;
 }
 
 * {
   box-sizing: border-box;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #0a0b1e; 
+}
+::-webkit-scrollbar-thumb {
+  background: #2d2e40; 
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #4c1bf0; /* Electric Blue on hover */
 }

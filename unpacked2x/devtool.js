@@ -15,11 +15,11 @@ const init = () => {
       });
     }
 
-    return chrome.devtools.panels.create('ResourcesSaver', 'icon.gif', 'legacy/0.1.8/devtool.app.html', function (panel) {
+    return chrome.devtools.panels.create('ResourcesSaver', 'icon.gif', 'devtool.app.html', function (panel) {
       console.log('Content is loaded to panel', panel);
     });
   } catch {
-    return chrome.devtools.panels.create('ResourcesSaver', 'icon.gif', 'legacy/0.1.8/devtool.app.html', function (panel) {
+    return chrome.devtools.panels.create('ResourcesSaver', 'icon.gif', 'devtool.app.html', function (panel) {
       console.log('Content is loaded to panel', panel);
     });
   }
